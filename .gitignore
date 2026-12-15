@@ -1,0 +1,66 @@
+# Local environment and editor settings
+.venv/
+.idea/
+.DS_Store
+._*
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+.env
+.env.*
+!.env.example
+.codex
+
+# Simulation inputs stay on the workstation or are copied separately.
+# Large files
+*.xtc
+*.trr
+*.tng
+*.cpt
+*.edr
+*.xtc*
+*.trr*
+*.tng*
+*.cpt*
+*.edr*
+/simulations/**/*.log
+*.mp4
+
+# Helix job input and output
+slurm-*.out
+slurm-*.err
+.slurm*
+job.sh
+job_helix.sh
+submit_all_helix.sh
+
+# Generated trajectory index caches
+.*_offsets.npz
+.*_offsets.lock
+
+# GROMACS backup files
+\#*\#
+
+# not my directories
+/toppar/Martini3/M3_alpha_0.3.3/*
+/simulations/Martini3/protein+membrane/unstrained_membrane/Alpha_0.2.2/*
+
+# vmd visualization states
+/analysis/vmd/*
+
+# Clusters
+clusters*.pdb
+*clust.xpm
+
+# Large analysis files
+analysis/CHARMM36m/protein+membrane/*/*/*/contacts/residue_lipid_contacts.csv
+analysis/CHARMM36m/protein+membrane/unstrained_membrane/*/*/*/contacts/residue_lipid_contacts.csv
+analysis/CHARMM36m/protein+membrane/unstrained_membrane/*/*/contacts/charged_contacts.csv
+
+analysis/CHARMM36m/protein+membrane/unstrained_membrane/wt_cpx/*/conformation/cluster/straight/contacts/residue_lipid_contacts.csv
+
+analysis/CHARMM36m/protein+membrane/unstrained_membrane/wt_cpx/synaptic_vesicle/conformation/cluster/straight/straight_aligned.pdb
+analysis/CHARMM36m/protein+membrane/unstrained_membrane/wt_cpx/synaptic_vesicle/conformation/cluster/bent/bent_aligned.pdb
+analysis/CHARMM36m/protein+membrane/unstrained_membrane/wt_cpx/plasma_membrane/conformation/cluster/bent/bent_aligned.pdb
+analysis/CHARMM36m/protein+membrane/unstrained_membrane/wt_cpx/plasma_membrane/conformation/cluster/straight/straight_aligned.pdb

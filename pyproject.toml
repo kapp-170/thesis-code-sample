@@ -1,0 +1,12 @@
+[project]
+name = "thesis"
+version = "0.1.0"
+requires-python = ">=3.14"
+dependencies = [
+    "matplotlib==3.11.2",
+    "mdanalysis==2.10.0",
+    "networkx==3.7",
+    "numpy==2.5.4",
+    "pandas==3.0.6",
+    "scipy==1.18.1",
+]
