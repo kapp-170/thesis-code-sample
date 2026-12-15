@@ -26,9 +26,10 @@ complexin_membrane_binding/
 │
 ├── toppar/
 │
-├── simulations/                # system-specific simulation inputs and run files; organized by force field, system type, protein and membrane
+├── simulations/                # simulation inputs and run files; organized by force field, system type, protein and membrane
 │   ├── CHARMM36m/
 │   └── Martini3/
+│
 ├── analysis/
 │
 ├── scripts/                    # reusable preparation, analysis, and plotting code
