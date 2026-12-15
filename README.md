@@ -19,14 +19,19 @@ with CHARMM-GUI-generated inputs; coarse-grained (CG) simulations use Martini3.
 
 ```text
 complexin_membrane_binding/
-├── molecules/
-├── mdp/
+│
+├── molecules/                  # molecular input structures
+│
+├── mdp/                        # GROMACS simulation parameter files
+│
 ├── toppar/
-├── simulations/
+│
+├── simulations/                # system-specific simulation inputs and run files; organized by force field, system type, protein and membrane
 │   ├── CHARMM36m/
 │   └── Martini3/
 ├── analysis/
-├── scripts/
+│
+├── scripts/                    # reusable preparation, analysis, and plotting code
 │   ├── preparation/
 │   ├── production/
 │   ├── analysis/
@@ -37,39 +42,57 @@ complexin_membrane_binding/
 │   │   └── conformation/
 │   ├── project_paths.py
 │   └── analysis_helpers.py
+│
 ├── tests/
+│
 ├── docs/project_status.md
 ├── AGENTS.md
 ├── pyproject.toml
 └── uv.lock
 ```
 
+## Tests
+
+Run the regression suite from the project root:
+
+```sh
+uv sync --locked
+uv run --locked python -m unittest discover -s tests -b
+```
+
+The tests use synthetic trajectories and temporary files; no production simulation
+data or GROMACS installation is required.
+
 ## Simulation families and analysis goals
 
-Paths below are relative to `simulations/`. Corresponding derived results
-normally use the same family hierarchy under `analysis/`.
+Each simulation family has its own path relative to `simulations/`. Corresponding derived results
+ use the same family hierarchy under `analysis/`.
 
-| System family | Path | Purpose of the comparison |
-| --- | --- | --- |
-| AA, unstrained membrane, orientation 1 | `CHARMM36m/protein+membrane/unstrained_membrane/<protein>/<membrane>/` | Compare peptides and PM/SV compositions with the hydrophobic face initially directed toward the membrane. |
-| AA, unstrained membrane, orientation 2 | `CHARMM36m/protein+membrane/unstrained_membrane/orientation_control/<protein>/<membrane>/` | Test sensitivity to starting orientation, with the hydrophobic face initially directed away from the membrane. |
-| AA, strained membrane | `CHARMM36m/protein+membrane/strained_membrane/<protein>/<membrane>/` | Examine how lateral strain affects peptide association and insertion. |
-| CG, unstrained membrane | `Martini3/protein+membrane/unstrained_membrane/<model-version>/<protein>/<membrane>/` | Compare membrane association across peptides and with AA simulations; public and beta model datasets remain separate. |
-| CG, bent WT helix | `Martini3/protein+membrane/unstrained_membrane/beta_martini3007/wt_cpx/bent_helix/<membrane>/` | Compare an extended starting helix with a bent WT conformation observed in AA simulations. |
-| AA, protein only | `CHARMM36m/protein/<protein>/` | Test helicity stability in solution without a membrane. |
-| AA, membrane only | `CHARMM36m/membrane/<condition>/<membrane>/` | Provide controls without peptide for unstrained and strained membranes. |
+| System family | Purpose|
+| --- | --- |
+| AA, unstrained membrane, orientation 1 | Compare peptides and PM/SV compositions with the hydrophobic face initially directed toward the membrane. |
+| AA, unstrained membrane, orientation 2 | Test sensitivity to starting orientation. |
+| AA, strained membrane | Examine how lateral strain affects peptide association and insertion. |
+| CG, unstrained membrane | Test CG applicability. |
+| CG, bent WT helix | Test CG sensitivity to starting conformation. |
+| AA, protein only | Test helix stability in solution. |
+| AA, membrane only | Provide controls without peptide for unstrained and strained membranes. |
 
-Protein identifiers are `wt_cpx` (wild-type complexin II), `v4e_cpx` and
-`a8e_cpx` (complexin variants), `amphi` (amphiphysin), `endo` (endophilin) and
-`epsin`. Membrane directories are `plasma_membrane` and `synaptic_vesicle`.
-The membrane conditions are `unstrained_membrane` and `strained_membrane`; CG model
-versions are `public_martini3001` and `beta_martini3007`, only `beta_martini3007` was used for analysis.
+**Proteins:** \
+`wt_cpx`: wild-type complexin II H0 \
+`v4e_cpx` & `a8e_cpx`: complexin H0 variants \
+`amphi`: amphiphysin H0 \
+`endo`: endophilin H0 \
+`epsin`: epsin H0 
+
+**Membrane compositions**: \
+`plasma_membrane` and `synaptic_vesicle` 
+
 
 ## Run and result layout
 
 Each simulated system contains replica folders named `R1`, `R2`, and so on.
-Protein-only systems use five replicas; the membrane systems generally use
-three. System folders contain preparation/equilibration inputs and outputs,
+System folders contain preparation/equilibration inputs and outputs,
 while replica folders hold production inputs and run files such as TPRs,
 trajectories, checkpoints, energies and logs.
 
@@ -86,21 +109,8 @@ Under `analysis/`, a membrane system typically has this layout:
 └── conformation/
 ```
 
-The orientation-control and bent-helix families retain the additional path
-levels shown in the table. Protein-only helicity results follow
-`analysis/CHARMM36m/protein/<protein>/`. Comparisons within a dataset normally
-live in that dataset's `comparisons/` directory; broader comparisons use
-`analysis/comparisons/`. Not every family contains every analysis type.
+Not every family contains every analysis type.
 The [analysis guide](scripts/analysis/README.md) links to the individual
 workflows and their outputs.
 
-This describes the full parent project. The workstation stores the original
-simulation data; a Git checkout or local workspace can contain only a subset
-of inputs and results. Missing local folders do not imply missing project
-data. Large trajectories and selected outputs are excluded by
-[.gitignore](.gitignore); Git is not a backup for excluded data.
-
-Treat `simulations/` and all its contents as read-only unless I explicitly
-authorize execution or writes. Molecular inputs and parameter files in
-`molecules/`, `mdp/`, `toppar/` and elsewhere also require explicit authorization
-before modification. Keep derived analysis outputs in `analysis/`.
+The SDS (shared filesystem) stores the original  simulation data; the Git repo does not contain the large simulation files.
